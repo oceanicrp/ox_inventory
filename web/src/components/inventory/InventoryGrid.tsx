@@ -5,6 +5,7 @@ import InventorySlot from './InventorySlot';
 import { getTotalWeight } from '../../helpers';
 import { useAppSelector } from '../../store';
 import { useIntersection } from '../../hooks/useIntersection';
+import InventoryTypeIcon from '../utils/icons/InventoryTypeIcon';
 
 const PAGE_SIZE = 30;
 
@@ -25,13 +26,22 @@ const InventoryGrid: React.FC<{ inventory: Inventory }> = ({ inventory }) => {
   }, [entry]);
   return (
     <>
-      <div className="inventory-grid-wrapper" style={{ pointerEvents: isBusy ? 'none' : 'auto' }}>
-        <div>
+      <div
+        className="inventory-grid-wrapper"
+        data-type={inventory.type}
+        style={{ pointerEvents: isBusy ? 'none' : 'auto' }}
+      >
+        <div className="inventory-grid-header">
           <div className="inventory-grid-header-wrapper">
-            <p>{inventory.label}</p>
+            <div className="inventory-grid-title">
+              <div className="inventory-type-icon">
+                <InventoryTypeIcon type={inventory.type} />
+              </div>
+              <p>{inventory.label}</p>
+            </div>
             {inventory.maxWeight && (
-              <p>
-                {weight / 1000}/{inventory.maxWeight / 1000}kg
+              <p className="inventory-grid-weight">
+                {weight / 1000} <span>/ {inventory.maxWeight / 1000} kg</span>
               </p>
             )}
           </div>

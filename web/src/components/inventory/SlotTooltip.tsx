@@ -52,43 +52,51 @@ const SlotTooltip: React.ForwardRefRenderFunction<
           {inventoryType !== 'crafting' ? (
             <>
               {item.durability !== undefined && (
-                <p>
-                  {Locale.ui_durability}: {Math.trunc(item.durability)}
+                <p className="tooltip-row">
+                  <span>{Locale.ui_durability}</span>
+                  <span>{Math.trunc(item.durability)}</span>
                 </p>
               )}
               {item.metadata?.ammo !== undefined && (
-                <p>
-                  {Locale.ui_ammo}: {item.metadata.ammo}
+                <p className="tooltip-row">
+                  <span>{Locale.ui_ammo}</span>
+                  <span>{item.metadata.ammo}</span>
                 </p>
               )}
               {ammoName && (
-                <p>
-                  {Locale.ammo_type}: {ammoName}
+                <p className="tooltip-row">
+                  <span>{Locale.ammo_type}</span>
+                  <span>{ammoName}</span>
                 </p>
               )}
               {item.metadata?.serial && (
-                <p>
-                  {Locale.ui_serial}: {item.metadata.serial}
+                <p className="tooltip-row">
+                  <span>{Locale.ui_serial}</span>
+                  <span>{item.metadata.serial}</span>
                 </p>
               )}
               {item.metadata?.components && item.metadata?.components[0] && (
-                <p>
-                  {Locale.ui_components}:{' '}
-                  {(item.metadata?.components).map((component: string, index: number, array: []) =>
-                    index + 1 === array.length ? Items[component]?.label : Items[component]?.label + ', '
-                  )}
+                <p className="tooltip-row">
+                  <span>{Locale.ui_components}</span>
+                  <span>
+                    {(item.metadata?.components).map((component: string, index: number, array: []) =>
+                      index + 1 === array.length ? Items[component]?.label : Items[component]?.label + ', '
+                    )}
+                  </span>
                 </p>
               )}
               {item.metadata?.weapontint && (
-                <p>
-                  {Locale.ui_tint}: {item.metadata.weapontint}
+                <p className="tooltip-row">
+                  <span>{Locale.ui_tint}</span>
+                  <span>{item.metadata.weapontint}</span>
                 </p>
               )}
               {additionalMetadata.map((data: { metadata: string; value: string }, index: number) => (
                 <Fragment key={`metadata-${index}`}>
                   {item.metadata && item.metadata[data.metadata] && (
-                    <p>
-                      {data.value}: {item.metadata[data.metadata]}
+                    <p className="tooltip-row">
+                      <span>{data.value}</span>
+                      <span>{item.metadata[data.metadata]}</span>
                     </p>
                   )}
                 </Fragment>

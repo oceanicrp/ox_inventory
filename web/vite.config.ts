@@ -10,6 +10,8 @@ export default defineConfig({
     outDir: 'build',
     target: 'esnext',
     emptyOutDir: true,
+    // fxmanifest only ships assets/*.js and assets/*.css, so bundle fonts inline
+    assetsInlineLimit: (filePath: string) => (/\.(woff2?|ttf)$/.test(filePath) ? true : undefined),
     rolldownOptions: {
       output: {
         assetFileNames: 'assets/[name][extname]',
