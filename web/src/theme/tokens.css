@@ -1,0 +1,178 @@
+/*
+ * Oceanic RP UI design tokens
+ *
+ * Shared by ox (web/src/theme/tokens.css) and ox_inventory
+ * (web/src/theme/tokens.css). Keep both copies byte-identical so the two
+ * resources read as one product. There is no runtime link between them.
+ *
+ * FiveM NUI is a transparent layer above the game: backdrop-filter can blur
+ * other UI but never the game world. Surfaces are therefore opaque enough to
+ * read on their own, and blur is only a bonus where UI overlaps UI.
+ */
+
+:root {
+  /* Scale: 1 at 1080p, follows viewport height for 720p up to 4K */
+  --ui-scale: 1;
+
+  /* Base colours */
+  --color-bg-primary: #0b0f17;
+  --color-bg-secondary: #111827;
+
+  /* Glass surfaces */
+  --surface-glass: rgba(17, 24, 39, 0.72);
+  --surface-elevated: rgba(30, 41, 59, 0.8);
+  --surface-solid: rgba(17, 24, 39, 0.94);
+  --surface-inset: rgba(255, 255, 255, 0.035);
+  --surface-hover: rgba(255, 255, 255, 0.07);
+  --surface-pressed: rgba(255, 255, 255, 0.1);
+  --surface-selected: rgba(59, 130, 246, 0.16);
+  --surface-scrim: rgba(11, 15, 23, 0.55);
+  --surface-track: rgba(255, 255, 255, 0.08);
+
+  /* Accent (blue, used sparingly) */
+  --color-accent: #3b82f6;
+  --color-accent-hover: #60a5fa;
+  --color-accent-pressed: #2563eb;
+  --color-accent-rgb: 59, 130, 246;
+  --color-accent-subtle: rgba(59, 130, 246, 0.16);
+  --color-accent-border: rgba(59, 130, 246, 0.6);
+
+  /* Text */
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --text-on-accent: #ffffff;
+
+  /* Semantic */
+  --color-success: #22c55e;
+  --color-warning: #f59e0b;
+  --color-error: #ef4444;
+  --color-success-subtle: rgba(34, 197, 94, 0.14);
+  --color-warning-subtle: rgba(245, 158, 11, 0.14);
+  --color-error-subtle: rgba(239, 68, 68, 0.14);
+
+  /* Borders */
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-default: rgba(255, 255, 255, 0.12);
+  --border-strong: rgba(255, 255, 255, 0.2);
+  --border-width: 1px;
+
+  /* Effects */
+  --blur-surface: blur(16px) saturate(140%);
+  --highlight-top: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.28);
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.36);
+  --focus-ring: 0 0 0 2px rgba(59, 130, 246, 0.5);
+
+  /* Typography */
+  --font-sans: 'Inter', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'Roboto Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --font-size-2xs: 10px;
+  --font-size-xs: 11px;
+  --font-size-sm: 12px;
+  --font-size-md: 13px;
+  --font-size-base: 14px;
+  --font-size-lg: 16px;
+  --font-size-xl: 18px;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --line-height-tight: 1.25;
+  --line-height-normal: 1.45;
+  --letter-spacing-caps: 0.06em;
+
+  /* Spacing */
+  --space-0-5: 2px;
+  --space-1: 4px;
+  --space-1-5: 6px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* Radii */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 999px;
+
+  /* Motion */
+  --duration-fast: 100ms;
+  --duration-base: 150ms;
+  --duration-slow: 200ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Component sizing */
+  --control-height-sm: 28px;
+  --control-height: 36px;
+  --control-height-lg: 44px;
+  --icon-size-sm: 14px;
+  --icon-size: 18px;
+  --icon-size-lg: 24px;
+  --progress-height: 6px;
+
+  /* Z-index */
+  --z-base: 0;
+  --z-hud: 10;
+  --z-panel: 100;
+  --z-dropdown: 200;
+  --z-overlay: 300;
+  --z-modal: 400;
+  --z-tooltip: 500;
+  --z-drag: 600;
+  --z-notification: 700;
+}
+
+/* Resolution scaling (height based, so ultrawide follows its height) */
+@media (max-height: 800px) {
+  :root {
+    --ui-scale: 0.85;
+  }
+}
+@media (min-height: 1300px) {
+  :root {
+    --ui-scale: 1.25;
+  }
+}
+@media (min-height: 1700px) {
+  :root {
+    --ui-scale: 1.6;
+  }
+}
+@media (min-height: 2000px) {
+  :root {
+    --ui-scale: 2;
+  }
+}
+
+/* Reusable surfaces */
+.ui-surface {
+  background-color: var(--surface-glass);
+  border: var(--border-width) solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--highlight-top), var(--shadow-lg);
+  backdrop-filter: var(--blur-surface);
+  -webkit-backdrop-filter: var(--blur-surface);
+  color: var(--text-primary);
+}
+
+.ui-surface-elevated {
+  background-color: var(--surface-elevated);
+  border: var(--border-width) solid var(--border-default);
+  border-radius: var(--radius-md);
+  box-shadow: var(--highlight-top), var(--shadow-md);
+  backdrop-filter: var(--blur-surface);
+  -webkit-backdrop-filter: var(--blur-surface);
+  color: var(--text-primary);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root {
+    --surface-glass: rgba(17, 24, 39, 0.86);
+    --surface-elevated: rgba(30, 41, 59, 0.92);
+  }
+}

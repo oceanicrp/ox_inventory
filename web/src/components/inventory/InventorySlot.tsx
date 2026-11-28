@@ -57,11 +57,12 @@ const InventorySlot: React.ForwardRefRenderFunction<HTMLDivElement, SlotProps> =
     [inventoryType, item]
   );
 
-  const [{ isOver }, drop] = useDrop<DragSource, void, { isOver: boolean }>(
+  const [{ isOver, canDrop }, drop] = useDrop<DragSource, void, { isOver: boolean; canDrop: boolean }>(
     () => ({
       accept: 'SLOT',
       collect: (monitor) => ({
         isOver: monitor.isOver(),
+        canDrop: monitor.canDrop(),
       }),
       drop: (source) => {
         dispatch(closeTooltip());
@@ -128,14 +129,16 @@ const InventorySlot: React.ForwardRefRenderFunction<HTMLDivElement, SlotProps> =
       onContextMenu={handleContext}
       onClick={handleClick}
       className="inventory-slot"
+      data-empty={isSlotWithItem(item) ? undefined : ''}
+      data-disabled={
+        !canPurchaseItem(item, { type: inventoryType, groups: inventoryGroups }) || !canCraftItem(item, inventoryType)
+          ? ''
+          : undefined
+      }
+      data-dragging={isDragging ? '' : undefined}
+      data-drop={isOver ? (canDrop ? 'valid' : 'invalid') : undefined}
       style={{
-        filter:
-          !canPurchaseItem(item, { type: inventoryType, groups: inventoryGroups }) || !canCraftItem(item, inventoryType)
-            ? 'brightness(80%) grayscale(100%)'
-            : undefined,
-        opacity: isDragging ? 0.4 : 1.0,
         backgroundImage: item?.name ? `url(${getItemUrl(item as SlotWithItem)})` : 'none',
-        border: isOver ? '1px dashed rgba(100,181,255,0.9)' : '',
       }}
     >
       {isSlotWithItem(item) && (
@@ -201,7 +204,10 @@ const InventorySlot: React.ForwardRefRenderFunction<HTMLDivElement, SlotProps> =
                     {item.price > 0 && (
                       <div
                         className="item-slot-price-wrapper"
-                        style={{ color: item.currency === 'money' || !item.currency ? '#30D158' : '#FF453A' }}
+                        style={{
+                          color:
+                            item.currency === 'money' || !item.currency ? 'var(--color-success)' : 'var(--color-error)',
+                        }}
                       >
                         <p>
                           {Locale.$ || '$'}

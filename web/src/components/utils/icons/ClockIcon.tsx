@@ -6,7 +6,7 @@ export const ClockIcon: React.FC = () => {
       height="14"
       viewBox="0 0 24 24"
       strokeWidth="1.5"
-      stroke="#ffffff"
+      stroke="currentColor"
       fill="none"
       strokeLinecap="round"
       strokeLinejoin="round"

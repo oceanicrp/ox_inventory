@@ -92,7 +92,7 @@ const InventoryControl: React.FC = () => {
             min={0}
           />
           <button
-            className="inventory-control-button"
+            className="inventory-control-button primary"
             ref={(el) => {
               use(el);
             }}
