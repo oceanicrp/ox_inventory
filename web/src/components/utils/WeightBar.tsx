@@ -14,10 +14,11 @@ const colorMixer = (rgbA: number[], rgbB: number[], amountToMix: number) => {
 };
 
 const COLORS = {
-  // Colors used - https://materialui.co/flatuicolors
-  primaryColor: [231, 76, 60], // Red (Pomegranate)
-  secondColor: [39, 174, 96], // Green (Nephritis)
-  accentColor: [211, 84, 0], // Orange (Oragne)
+  // Liquid Glass palette (matches theme/glass.css)
+  primaryColor: [255, 69, 58], // Red (--glass-danger)
+  secondColor: [48, 209, 88], // Green (--glass-success)
+  accentColor: [255, 159, 10], // Orange (--glass-warning)
+  blueColor: [10, 132, 255], // Blue (--glass-accent)
 };
 
 const WeightBar: React.FC<{ percent: number; durability?: boolean }> = ({ percent, durability }) => {
@@ -29,7 +30,7 @@ const WeightBar: React.FC<{ percent: number; durability?: boolean }> = ({ percen
           : colorMixer(COLORS.secondColor, COLORS.accentColor, percent / 100)
         : percent > 50
           ? colorMixer(COLORS.primaryColor, COLORS.accentColor, percent / 100)
-          : colorMixer(COLORS.accentColor, COLORS.secondColor, percent / 50),
+          : colorMixer(COLORS.accentColor, COLORS.blueColor, percent / 50),
     [durability, percent]
   );
 

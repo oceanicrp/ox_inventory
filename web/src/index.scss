@@ -1,11 +1,39 @@
-$mainColor: #22232c;
-$textColor: #c1c2c5;
+// Liquid Glass theme: tokens live in ./theme/glass.css (shared with ox)
+$mainColor: var(--glass-tint-strong);
+$textColor: var(--glass-text);
 $mainFont: Roboto;
 
-$secondaryColor: rgba(12, 12, 12, 0.4);
-$secondaryColorHighlight: #33343f;
-$secondaryColorLight: rgba(0, 0, 0, 0.5);
-$secondaryColorDark: rgba(12, 12, 12, 0.8);
+$secondaryColor: var(--glass-tint);
+$secondaryColorHighlight: var(--glass-hover);
+$secondaryColorLight: var(--glass-tint-subtle);
+$secondaryColorDark: var(--glass-tint-strong);
+
+@mixin glass-panel($radius: var(--glass-radius-lg)) {
+  background-color: var(--glass-tint);
+  background-image: var(--glass-sheen);
+  border: 1px solid var(--glass-border);
+  border-radius: $radius;
+  box-shadow: var(--glass-rim), var(--glass-shadow);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+}
+
+@mixin glass-control {
+  background-color: var(--glass-tint);
+  background-image: var(--glass-sheen);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-rim), var(--glass-shadow-sm);
+  backdrop-filter: var(--glass-blur-sm);
+  -webkit-backdrop-filter: var(--glass-blur-sm);
+  transition:
+    background-color 200ms,
+    border-color 200ms,
+    box-shadow 200ms;
+  &:hover {
+    background-color: var(--glass-hover);
+    border-color: rgba(var(--glass-accent-rgb), 0.55);
+  }
+}
 
 $gridCols: 5;
 $gridRows: 5;
@@ -59,21 +87,18 @@ input[type='number']::-webkit-outer-spin-button {
 
 .context-menu-list {
   min-width: 200px;
+  @include glass-panel(var(--glass-radius-md));
   background-color: $mainColor;
   color: $textColor;
-  padding: 4px;
-  border-color: rgba(0, 0, 0, 0.2);
-  border-style: inset;
-  border-width: 1px;
-  border-radius: 4px;
+  padding: 6px;
   outline: none;
   display: flex;
   flex-direction: column;
 }
 
 .context-menu-item {
-  padding: 8px;
-  border-radius: 4px;
+  padding: 8px 10px;
+  border-radius: var(--glass-radius-sm);
   background-color: transparent;
   outline: none;
   border: none;
@@ -151,38 +176,46 @@ body.inv-dragging {
   .inventory-control-input {
     transition: 200ms;
     padding: 16px 8px;
-    border-radius: 2.5%;
+    border-radius: var(--glass-radius-md);
     font-family: $mainFont;
     font-size: 16px;
     text-align: center;
     outline: none;
-    border: none;
-    color: #fff;
+    border: 1px solid var(--glass-border);
+    color: var(--glass-text);
     background-color: $secondaryColor;
+    background-image: var(--glass-sheen);
+    box-shadow: var(--glass-rim), var(--glass-shadow-sm);
+    backdrop-filter: var(--glass-blur-sm);
+    -webkit-backdrop-filter: var(--glass-blur-sm);
+    &::placeholder {
+      color: var(--glass-text-tertiary);
+    }
     &:focus-within {
       background-color: $secondaryColorDark;
+      border-color: var(--glass-accent);
+      box-shadow:
+        var(--glass-rim),
+        0 0 0 3px var(--glass-accent-soft);
     }
   }
 
   .inventory-control-button {
+    @include glass-control;
     font-size: 14px;
-    color: #fff;
-    background-color: $secondaryColor;
-    transition: 200ms;
+    color: var(--glass-text);
     padding: 12px 8px;
-    border-radius: 2.5%;
-    border: none;
+    border-radius: var(--glass-radius-pill);
     text-transform: uppercase;
+    letter-spacing: 0.04em;
     font-family: $mainFont;
     width: 100%;
     font-weight: 500;
-    &:hover {
-      background-color: $secondaryColorDark;
-    }
   }
 }
 
 .useful-controls-dialog {
+  @include glass-panel(var(--glass-radius-xl));
   background-color: $mainColor;
   position: absolute;
   top: 50%;
@@ -192,13 +225,14 @@ body.inv-dragging {
   width: 450px;
   display: flex;
   flex-direction: column;
-  padding: 16px;
-  border-radius: 4px;
+  padding: 20px;
   gap: 16px;
 }
 
 .useful-controls-dialog-overlay {
-  background-color: rgba(0, 0, 0, 0.5);
+  background-color: var(--glass-overlay);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
 }
 
 .useful-controls-dialog-title {
@@ -216,7 +250,7 @@ body.inv-dragging {
   display: flex;
   justify-content: center;
   align-items: center;
-  border-radius: 4px;
+  border-radius: var(--glass-radius-pill);
   fill: $textColor;
   &:hover {
     background-color: $secondaryColorHighlight;
@@ -233,15 +267,14 @@ body.inv-dragging {
 .divider {
   width: 100%;
   height: 1px;
-  background-color: rgba(255, 255, 255, 0.12);
+  background: linear-gradient(90deg, transparent, var(--glass-border), transparent);
 }
 
 .useful-controls-button {
   position: absolute !important;
   bottom: 25px;
   right: 25px;
-  transition: 200ms !important;
-  border: none;
+  @include glass-control;
   color: white;
   width: 52px;
   height: 52px;
@@ -249,10 +282,8 @@ body.inv-dragging {
   justify-content: center;
   align-items: center;
   fill: white;
-  border-radius: 5% !important;
-  background-color: $secondaryColor !important;
+  border-radius: var(--glass-radius-pill) !important;
   &:hover {
-    background-color: $secondaryColorDark !important;
     cursor: pointer;
   }
 }
@@ -261,24 +292,35 @@ body.inv-dragging {
   position: absolute !important;
   right: 8px;
   top: 8px;
-  border-radius: 2.5% !important;
-  color: grey !important;
+  border-radius: var(--glass-radius-pill) !important;
+  color: var(--glass-text-tertiary) !important;
 }
 
 // Dialog is used fro useful controls window
 
 // inventory grids
 .inventory-grid-wrapper {
+  @include glass-panel(var(--glass-radius-xl));
   display: flex;
   flex-direction: column;
-  gap: calc($gridGap * 2);
+  gap: calc($gridGap * 4);
+  padding: 14px;
 }
 .inventory-grid-header-wrapper {
   display: flex;
   flex-direction: row;
   justify-content: space-between;
+  align-items: baseline;
+  padding: 0 2px 6px;
   p {
     font-size: 16px;
+    font-weight: 500;
+    color: var(--glass-text);
+    text-shadow: var(--glass-text-shadow);
+  }
+  p + p {
+    font-size: 13px;
+    color: var(--glass-text-secondary);
   }
 }
 
@@ -289,32 +331,36 @@ body.inv-dragging {
   grid-auto-rows: $gridSize + 0.22vh;
   gap: $gridGap;
   overflow-y: scroll;
+  border-radius: var(--glass-radius-md);
 }
 
 // inventory slots
 .inventory-slot {
-  background-color: $secondaryColor;
+  background-color: var(--glass-tint-subtle);
   background-repeat: no-repeat;
   background-position: center;
-  border-radius: 2.5%;
+  border-radius: var(--glass-radius-sm);
   image-rendering: -webkit-optimize-contrast;
   position: relative;
   background-size: 7vh;
   color: $textColor;
-  border-color: rgba(0, 0, 0, 0.2);
-  border-style: inset;
-  border-width: 1px;
+  border: 1px solid var(--glass-border-subtle);
+  box-shadow: var(--glass-rim);
+  overflow: hidden;
+  transition:
+    background-color 150ms,
+    border-color 150ms;
+  &:hover {
+    background-color: var(--glass-hover);
+    border-color: rgba(var(--glass-accent-rgb), 0.5);
+  }
 }
 
 .inventory-slot-label-box {
-  background-color: $mainColor;
+  background-color: rgba(8, 22, 48, 0.55);
   color: $textColor;
   text-align: center;
-  border-bottom-left-radius: 0.25vh;
-  border-bottom-right-radius: 0.25vh;
-  border-top-color: rgba(0, 0, 0, 0.2);
-  border-top-style: inset;
-  border-top-width: 1px;
+  border-top: 1px solid var(--glass-border-subtle);
 }
 
 .inventory-slot-label-text {
@@ -323,18 +369,22 @@ body.inv-dragging {
   overflow: hidden;
   text-overflow: ellipsis;
   padding: 2px 3px;
-  font-weight: 400;
+  font-weight: 500;
+  letter-spacing: 0.03em;
   font-family: $mainFont;
   font-size: 12px;
 }
 
 .inventory-slot-number {
-  background-color: white;
-  color: black;
+  background-color: var(--glass-accent);
+  color: white;
   height: 12px;
-  border-top-left-radius: 0.25vh;
-  border-bottom-right-radius: 0.25vh;
-  padding: 3px;
+  min-width: 10px;
+  text-align: center;
+  font-weight: 600;
+  border-bottom-right-radius: var(--glass-radius-sm);
+  box-shadow: var(--glass-accent-glow);
+  padding: 3px 5px;
   font-size: 12px;
   font-family: $mainFont;
 }
@@ -368,6 +418,8 @@ body.inv-dragging {
   gap: 3px;
   p {
     font-size: 12px;
+    color: var(--glass-text-secondary);
+    text-shadow: var(--glass-text-shadow);
   }
 }
 
@@ -397,20 +449,18 @@ body.inv-dragging {
 .tooltip-wrapper {
   pointer-events: none;
   display: flex;
+  @include glass-panel(var(--glass-radius-md));
   background-color: $mainColor;
   width: 200px;
-  padding: 8px;
+  padding: 10px 12px;
   flex-direction: column;
   min-width: 200px;
   color: $textColor;
   font-family: $mainFont;
-  border-radius: 4px;
-  border-color: rgba(0, 0, 0, 0.2);
-  border-style: inset;
-  border-width: 1px;
   p {
     font-size: 12px;
     font-weight: 400;
+    color: var(--glass-text-secondary);
   }
 }
 
@@ -421,7 +471,8 @@ body.inv-dragging {
   align-items: center;
   p {
     font-size: 15px;
-    font-weight: 400;
+    font-weight: 500;
+    color: var(--glass-text);
   }
 }
 
@@ -457,7 +508,7 @@ body.inv-dragging {
 .hotbar-container {
   display: flex;
   align-items: center;
-  gap: 2px;
+  gap: 4px;
   justify-content: center;
   width: 100%;
   position: absolute;
@@ -466,6 +517,11 @@ body.inv-dragging {
 
 .hotbar-item-slot {
   @extend .inventory-slot;
+  @include glass-panel(var(--glass-radius-md));
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 7vh;
+  overflow: hidden;
   width: $gridSize;
   height: $gridSize;
 }
@@ -494,11 +550,10 @@ body.inv-dragging {
 .item-notification-action-box {
   width: 100%;
   color: $textColor;
-  background-color: $secondaryColor;
+  background-color: rgba(var(--glass-accent-rgb), 0.55);
   text-transform: uppercase;
   text-align: center;
-  border-top-left-radius: 0.25vh;
-  border-top-right-radius: 0.25vh;
+  border-bottom: 1px solid var(--glass-border-subtle);
   font-family: $mainFont;
   p {
     font-size: 11px;
@@ -509,22 +564,32 @@ body.inv-dragging {
 
 .item-notification-item-box {
   @extend .inventory-slot;
+  @include glass-panel(var(--glass-radius-md));
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 7vh;
+  overflow: hidden;
   height: $gridSize;
   width: $gridSize;
 }
 
 .durability-bar {
-  background: rgba(0, 0, 0, 0.5);
+  background: rgba(0, 10, 30, 0.45);
   height: 3px;
   overflow: hidden;
 }
 
 .weight-bar {
-  background: rgba(0, 0, 0, 0.4);
-  border: 1px inset rgba(0, 0, 0, 0.1);
+  background: rgba(0, 10, 30, 0.4);
+  border: 1px solid var(--glass-border-subtle);
+  box-shadow: inset 0 1px 2px rgba(0, 10, 30, 0.4);
   height: 0.8vh;
-  border-radius: 5%;
+  border-radius: var(--glass-radius-pill);
   overflow: hidden;
+  > div {
+    border-radius: var(--glass-radius-pill);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  }
 }
 
 .transition-fade-enter {

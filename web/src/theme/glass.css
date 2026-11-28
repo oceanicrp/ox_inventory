@@ -1,0 +1,90 @@
+/*
+ * Liquid Glass design tokens
+ *
+ * Shared between ox (ox_lib web) and ox_inventory. Keep both copies of this
+ * file identical so the two UIs stay visually unified:
+ *   - ox/web/src/theme/glass.css
+ *   - ox_inventory/web/src/theme/glass.css
+ *
+ * Note: FiveM NUI renders as a transparent layer above the game, so
+ * backdrop-filter can only blur other UI elements, not the game world. The
+ * panels therefore carry their own blue tint, gradient sheen and rim light so
+ * they still read as glass over the game.
+ */
+:root {
+  /* Accent (blue) */
+  --glass-accent: #0a84ff;
+  --glass-accent-rgb: 10, 132, 255;
+  --glass-accent-light: #64b5ff;
+  --glass-accent-dark: #0060df;
+  --glass-accent-soft: rgba(10, 132, 255, 0.22);
+  --glass-accent-glow: 0 0 18px rgba(10, 132, 255, 0.55);
+
+  /* Status colors */
+  --glass-success: #30d158;
+  --glass-warning: #ff9f0a;
+  --glass-danger: #ff453a;
+
+  /* Surfaces */
+  --glass-tint: rgba(16, 48, 104, 0.56);
+  --glass-tint-strong: rgba(12, 34, 78, 0.74);
+  --glass-tint-subtle: rgba(110, 170, 255, 0.12);
+  --glass-hover: rgba(130, 180, 255, 0.2);
+  --glass-active: rgba(10, 132, 255, 0.38);
+  --glass-overlay: rgba(2, 8, 24, 0.45);
+  --glass-sheen: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.18) 0%,
+    rgba(255, 255, 255, 0.05) 32%,
+    rgba(255, 255, 255, 0) 55%,
+    rgba(120, 180, 255, 0.08) 100%
+  );
+
+  /* Edges */
+  --glass-border: rgba(190, 220, 255, 0.24);
+  --glass-border-subtle: rgba(190, 220, 255, 0.12);
+  --glass-rim:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 -1px 0 rgba(255, 255, 255, 0.06),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+
+  /* Depth */
+  --glass-shadow: 0 10px 34px rgba(0, 12, 40, 0.38), 0 2px 8px rgba(0, 12, 40, 0.22);
+  --glass-shadow-sm: 0 4px 14px rgba(0, 12, 40, 0.3);
+
+  /* Blur */
+  --glass-blur: blur(22px) saturate(180%);
+  --glass-blur-sm: blur(12px) saturate(160%);
+
+  /* Radii */
+  --glass-radius-xs: 6px;
+  --glass-radius-sm: 10px;
+  --glass-radius-md: 14px;
+  --glass-radius-lg: 20px;
+  --glass-radius-xl: 28px;
+  --glass-radius-pill: 999px;
+
+  /* Text */
+  --glass-text: rgba(255, 255, 255, 0.96);
+  --glass-text-secondary: rgba(225, 236, 255, 0.72);
+  --glass-text-tertiary: rgba(225, 236, 255, 0.45);
+  --glass-text-shadow: 0 1px 2px rgba(0, 10, 30, 0.55);
+}
+
+/* Reusable surfaces */
+.glass-panel {
+  background-color: var(--glass-tint);
+  background-image: var(--glass-sheen);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--glass-radius-lg);
+  box-shadow: var(--glass-rim), var(--glass-shadow);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  color: var(--glass-text);
+}
+
+.glass-surface {
+  background-color: var(--glass-tint-subtle);
+  border: 1px solid var(--glass-border-subtle);
+  border-radius: var(--glass-radius-md);
+  box-shadow: var(--glass-rim);
+}
