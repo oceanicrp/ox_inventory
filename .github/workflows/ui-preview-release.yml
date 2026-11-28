@@ -1,0 +1,66 @@
+name: Build UI redesign preview
+
+# Builds the resource with the redesigned web UI and publishes it as a
+# GitHub pre-release. Runs on pushes to the redesign branch, or manually.
+# The tag-based release.yml for official versions is unchanged.
+
+on:
+  push:
+    branches:
+      - claude/project-thread-kleu3y
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ui-preview-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+        working-directory: web
+
+      - name: Build web UI
+        run: bun run build
+        working-directory: web
+
+      - name: Bundle files
+        run: |
+          mkdir -p ./temp/ox_inventory/web
+          cp ./{server.lua,README.md,LICENSE,fxmanifest.lua,client.lua,init.lua} ./temp/ox_inventory
+          cp -r ./{setup,modules,data,locales} ./temp/ox_inventory
+          cp -r ./web/build ./temp/ox_inventory/web/build
+          cp ./web/LICENSE ./temp/ox_inventory/web/build
+          cp -r ./web/images ./temp/ox_inventory/web/images
+          cd ./temp && zip -qr ../ox_inventory.zip ./ox_inventory
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ox_inventory
+          path: ox_inventory.zip
+
+      - name: Publish pre-release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ui-redesign-build-${{ github.run_number }}
+          target_commitish: ${{ github.sha }}
+          name: UI redesign preview (build ${{ github.run_number }})
+          prerelease: true
+          files: ox_inventory.zip
+          body: |
+            Preview build of the Oceanic RP UI redesign from `${{ github.ref_name }}` at ${{ github.sha }}.
+            Not an official version: official releases still come from `v*.*.*` tags via release.yml.
